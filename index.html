@@ -452,9 +452,14 @@
     /* --- Page banner --- */
     .page-banner {
       width: 100%;
-      background:
-        linear-gradient(rgba(36,31,33,0.55), rgba(36,31,33,0.55)),
-        url('https://firebasestorage.googleapis.com/v0/b/visual-c5ee2.firebasestorage.app/o/files%2F1774982335283_0009.png?alt=media&token=61125726-e6d4-41ad-a38a-c74aaaa9528d') center/cover no-repeat;
+      /* Gradient + image as separate layers: image uses contain so it isn’t over-cropped/upscaled like cover */
+      background-color: #1e1b1c;
+      background-image:
+        linear-gradient(rgba(36,31,33,0.42), rgba(36,31,33,0.42)),
+        url('https://d30791g68t1h2.cloudfront.net/wp-content/uploads/2026/03/30231059/2660barnet.png');
+      background-position: center;
+      background-size: cover, contain;
+      background-repeat: no-repeat;
       color: var(--white);
       padding: 150px 24px;
       text-align: center;
